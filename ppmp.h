@@ -28,8 +28,16 @@
 #define PPMP_IF_0(t,f) f
 #define PPMP_IF_1(t,f) t
 
+#define PPMP_CALL_WHEN(cond,fn) PPMP_IF(cond,fn,PPMP_EAT)
+
 #define PPMP_CAR(n,...) n
 #define PPMP_CDR(n,...) __VA_OPT__((__VA_ARGS__))
 #define PPMP_REST(n,...) __VA_ARGS__
+
+#define PPMP_FOREACH(fn,list) PPMP_REVIVE(PPMP_FOREACH)     \
+        PPMP_CALL_WHEN(PPMP_LISTP(list),                    \
+                       fn) (PPMP_CAR list)                  \
+        PPMP_CALL_WHEN(PPMP_LISTP(list),                    \
+                       PPMP_FOREACH) (fn, PPMP_CDR list)
 
 #endif // PPMP_H
